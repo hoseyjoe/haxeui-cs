@@ -20,6 +20,8 @@ import sys.io.File;
  *                          handed straight to the window, never through the OS
  * `-D haxeui_cs_run`       run the program after building it
  * `-D haxeui_cs_no_dotnet` stop after writing the .csproj
+ * `-D haxeui_cs_icon=<file.ico>` the .exe's own icon (Explorer, shortcuts, a pinned taskbar
+ *                          button); the window's is `app.icon`
  * `-D haxeui_cs_publish=<rid>` instead of a debug build, publish a release build for that
  *                          runtime (win-x64, linux-x64, osx-arm64...): one self-contained
  *                          file, native libraries inside, no .pdb, in `<cs-out>/publish/<rid>/`
@@ -397,9 +399,33 @@ class Build {
 		return template
 			.split("::OUTPUT_TYPE::").join(outputType(headless))
 			.split("::NAME::").join(name)
+			.split("::PROPERTIES::").join(iconProperty())
 			.split("::NATIVE_DIR::").join(nativeItems().join("\n"))
 			.split("::RESOURCES::").join(resources.join("\n"))
 			.split("::PACKAGES::").join(packageItems(basePackages(headless)).join("\n"));
+	}
+
+	/**
+	 * `-D haxeui_cs_icon=<file.ico>` as the project's ApplicationIcon, which the C# compiler writes
+	 * into the .exe as its Win32 icon. That is the one Explorer, a shortcut and a pinned taskbar
+	 * button show: they read the file, not the running window, so `app.icon` alone leaves them
+	 * with Windows' stock icon. Elsewhere the property does nothing.
+	 *
+	 * The path is the build's, relative to where haxe was run, and the .csproj sits in the output
+	 * folder, so it is written absolute.
+	 */
+	static function iconProperty():String {
+		var icon = definedText("haxeui_cs_icon");
+		if (icon == null) {
+			return "";
+		}
+		if (Path.extension(icon).toLowerCase() != "ico") {
+			Context.fatalError('haxeui-cs: -D haxeui_cs_icon=$icon: the .exe takes an .ico file', Context.currentPos());
+		}
+		if (!FileSystem.exists(icon)) {
+			Context.fatalError('haxeui-cs: -D haxeui_cs_icon=$icon: no such file', Context.currentPos());
+		}
+		return '    <ApplicationIcon>${FileSystem.absolutePath(icon)}</ApplicationIcon>';
 	}
 
 	/**

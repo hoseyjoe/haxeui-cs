@@ -53,6 +53,7 @@ app's own C# files (a `.cs` file, or a folder of them) with
 | `-D haxeui_cs_run` | run the program straight after building it |
 | `-D haxeui_cs_headless` | headless Avalonia (real Skia drawing, no OS window) plus `haxe.ui.backend.cs.TestDriver`, for tests |
 | `-D haxeui_cs_no_dotnet` | stop after writing the `.csproj` |
+| `-D haxeui_cs_icon=<file.ico>` | the `.exe`'s own icon, which Explorer, a shortcut and a pinned taskbar button show; `app.icon` sets only the running window's |
 | `-D haxeui_cs_drive` | `AppDriver`, for a driver such as heaps-drive: raw input and window capture, an off-screen window, file pickers answered as cancelled, an uncaught error ends the app (see Driving an app) |
 | `-D haxeui_cs_publish=<rid>` | publish a release build as one self-contained file instead (see Publishing) |
 | `-D haxeui_cs_trim` | with `haxeui_cs_publish`: trim the libraries that allow it, not the app's own (see Publishing) |
