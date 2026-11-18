@@ -80,8 +80,9 @@ class HostApplication extends Application {
 
 	override public function OnFrameworkInitializationCompleted():Void {
 		var lifetime = ApplicationLifetime;
-		if (Std.isOfType(lifetime, IClassicDesktopStyleApplicationLifetime)) {
-			var desktop:IClassicDesktopStyleApplicationLifetime = cast lifetime;
+		if (Std.isOfType(lifetime, ClassicDesktopStyleApplicationLifetime)) {
+			// The class, not its interface: see ClassicDesktopStyleApplicationLifetime.
+			var desktop:ClassicDesktopStyleApplicationLifetime = cast lifetime;
 			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
 			var window = Host.CreateWindow();
 			var opened:EventHandler = function(s:Dynamic, e:EventArgs) {

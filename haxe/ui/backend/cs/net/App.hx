@@ -79,6 +79,19 @@ extern interface IClassicDesktopStyleApplicationLifetime extends IApplicationLif
 	var MainWindow:Window;
 }
 
+/**
+ * Avalonia's one implementation of the interface above. Its properties are set through this
+ * class, not the interface: Haxe reaches a `var` on an extern interface by name at run time
+ * (`haxe.lang.Runtime.setField`), which a trimmed build cannot see, so the trimmer drops the
+ * setters and the app dies as it starts with "Property set method not found". A class's are
+ * ordinary compiled calls, which it keeps.
+ */
+@:native("Avalonia.Controls.ApplicationLifetimes.ClassicDesktopStyleApplicationLifetime")
+extern class ClassicDesktopStyleApplicationLifetime implements IClassicDesktopStyleApplicationLifetime {
+	var ShutdownMode:ShutdownMode;
+	var MainWindow:Window;
+}
+
 @:native("Avalonia.Controls.ApplicationLifetimes.ISingleViewApplicationLifetime")
 extern interface ISingleViewApplicationLifetime extends IApplicationLifetime {
 	var MainView:Control;
